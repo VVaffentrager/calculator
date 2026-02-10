@@ -7,6 +7,7 @@
 using namespace std;
 
 int main() {
+    setlocale(0,"rus");
     int a, b;
     int choice;
     
@@ -15,17 +16,24 @@ int main() {
     cout << "Введите второе число: ";
     cin >> b;
     
-    cout << "\nВыберите операцию:" << endl;
-    cout << "1. Сложение" << endl;
-    cout << "2. Вычитание" << endl;
-    cout << "Ваш выбор: ";
+    cout << "\nВыберите операцию (1=+, 2=-, 3=/): ";
     cin >> choice;
+
     
     if (choice == 1) {
         cout << "Результат: " << (a + b) << endl;
     }
     else if (choice == 2) {
         cout << "Результат: " << (a - b) << endl;
+    }
+    else if (choice == 3) {
+        // НОВОЕ: деление
+        if (b != 0) {
+            cout << "Результат: " << (a / b) << endl;
+        }
+        else {
+            cout << "Ошибка: деление на ноль!" << endl;
+        }
     }
     
     return 0;
